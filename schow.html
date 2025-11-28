@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Snow Website</title>
+  <link rel="stylesheet" href="schoww.css">
+  <style>
+    body {
+      margin: 0;
+      background: #0b0e1a;
+      overflow-x: hidden;
+      font-family: Arial, sans-serif;
+    }
+
+    h1 {
+      color: white;
+      text-align: center;
+      margin-top: 120px;
+      font-size: 48px;
+      font-weight: 700;
+      text-shadow: 0 0 15px rgba(255,255,255,0.5);
+    }
+
+    p {
+      color: #ddd;
+      text-align: center;
+      font-size: 22px;
+      max-width: 600px;
+      margin: 20px auto;
+    }
+
+    /* Кнопка */
+    .winter-btn {
+      display: block;
+      margin: 40px auto;
+      padding: 15px 35px;
+      font-size: 22px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      background: #ffffff;
+      color: #111;
+      font-weight: bold;
+      transition: 0.3s;
+      box-shadow: 0 0 12px rgba(255,255,255,0.5);
+    }
+
+    .winter-btn:hover {
+      background: #dff4ff;
+      box-shadow: 0 0 20px rgba(0,180,255,0.7);
+    }
+
+    /* Flash эффект */
+    #flash {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 100vw;
+      height: 100vh;
+      background: white;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 99999;
+      transition: opacity 0.5s ease-out;
+    }
+
+    #snow-canvas {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Зимний сайт ❄️</h1>
+  
+
+  <button class="winter-btn" onclick="winterMagic()">Magic Winter ❄️</button>
+
+  <div id="flash"></div>
+  <canvas id="snow-canvas"></canvas>
+
+  <script>
+    /* === СНЕГ === */
+    const canvas = document.getElementById('snow-canvas');
+    const ctx = canvas.getContext('2d');
+
+    let SNOW_COUNT = 140; // позже будем менять для эффекта магии
+
+    function resize() {
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.round(window.innerWidth * dpr);
+      canvas.height = Math.round(window.innerHeight * dpr);
+      canvas.style.width = window.innerWidth + 'px';
+      canvas.style.height = window.innerHeight + 'px';
+      ctx.scale(dpr, dpr);
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function rand(min, max) { return Math.random() * (max - min) + min; }
+
+    const flakes = [];
+    function createFlakes() {
+      flakes.length = 0;
+      for (let i = 0; i < SNOW_COUNT; i++) {
+        flakes.push({
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
+          r: rand(1, 5),
+          v: rand(0.5, 2.5),
+          phase: Math.random() * Math.PI * 2,
+          swing: rand(0.5, 2.5)
+        });
+      }
+    }
+    createFlakes();
+
+    function update() {
+      for (let f of flakes) {
+        f.phase += 0.01;
+        f.x += Math.sin(f.phase) * f.swing * 0.3 + 0.25;
+        f.y += f.v;
+
+        if (f.y > window.innerHeight + 10) {
+          f.y = -10;
+          f.x = Math.random() * window.innerWidth;
+        }
+      }
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let f of flakes) {
+        ctx.beginPath();
+        ctx.fillStyle = "rgba(255,255,255,0.9)";
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI*2);
+        ctx.fill();
+      }
+    }
+
+    function loop() {
+      update();
+      draw();
+      requestAnimationFrame(loop);
+    }
+    loop();
+
+    /* === МАГИЯ ЗИМЫ === */
+    function winterMagic() {
+      // 1. Вспышка
+      const flash = document.getElementById("flash");
+      flash.style.opacity = "1";
+      setTimeout(() => flash.style.opacity = "0", 200);
+
+      // 2. Усиление снегопада на 3 секунды
+      SNOW_COUNT = 300;
+      createFlakes();
+
+      setTimeout(() => {
+        SNOW_COUNT = 140;
+        createFlakes();
+      }, 3000);
+    }
+  </script>
+   <style>
+        body {
+            text-align: center;
+            font-family: Arial;
+            background: #000427;
+            padding-top: 30px;
+        }
+
+        /* Кнопка */
+        .winterButton {
+            padding: 12px 25px;
+            background: lightblue;
+            border-radius: 12px;
+            cursor: pointer;
+            display: inline-block;
+            margin-bottom: 25px;
+            border: 2px solid white;
+            font-size: 18px;
+        }
+
+        /* Коробка подарка */
+        .giftBox {
+            margin-top: 20px;
+        }
+
+        /* Подарок (красный с золотой лентой) */
+        .gift {
+            font-size: 90px;
+            cursor: pointer;
+            display: inline-block;
+            color: red;
+            text-shadow: 0 0 10px gold;
+            transition: transform 0.2s ease;
+        }
+
+        .gift:hover {
+            transform: scale(1.1);
+        }
+
+        /* Сюрприз скрыт */
+        .surprise {
+            display: none;
+            margin-top: 20px;
+        }
+
+        /* Конверт */
+        .envelope {
+            font-size: 40px;
+            background: rgb(224, 208, 208);
+            display: inline-block;
+            padding: 20px;
+            border: 3px solid gold;
+            border-radius: 12px;
+        }
+
+        /* Показ сюрприза */
+        #giftToggle:checked ~ .giftBox .surprise {
+            display: block;
+        }
+
+        /* Прячем подарок */
+        #giftToggle:checked ~ .giftBox .gift {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+
+
+
+<!-- Чекбокс -->
+<input type="checkbox" id="giftToggle" hidden>
+
+<!-- Подарок -->
+<div class="giftBox">
+    <label for="giftToggle" class="gift">🎁</label>
+
+    <div class="surprise">
+        <div class="envelope">✉️ приветствую теперь ты натурал </div>
+    </div>
+</div>
+</body>
+</html>
+
+
+

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta-name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Futuristic Ship</title>
+
+    <!-- Неоновый sci-fi шрифт -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            height: 100vh;
+            font-family: 'Orbitron', sans-serif;
+            background: radial-gradient(circle at top, #03141d, #000814);
+            color: #00eaff;
+        }
+
+        /* Неоновая космическая сетка */
+        .grid {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: 0;
+            left: 0;
+            background: repeating-linear-gradient(
+                rgba(0, 234, 255, 0.07) 0px,
+                rgba(0, 234, 255, 0.07) 2px,
+                transparent 2px,
+                transparent 80px
+            );
+            transform: rotate(45deg);
+            animation: gridMove 16s linear infinite;
+        }
+
+        @keyframes gridMove {
+            from { transform: rotate(45deg) translateY(0); }
+            to { transform: rotate(45deg) translateY(200px); }
+        }
+
+        /* Корабль */
+        .ship {
+            position: absolute;
+            width: 180px;
+            animation: fly 9s infinite ease-in-out;
+            filter: drop-shadow(0 0 15px #00eaff);
+        }
+
+        @keyframes fly {
+            0% {
+                top: 20%;
+                left: -200px;
+                transform: scale(1) rotate(6deg);
+            }
+            40% {
+                top: 10%;
+                left: 40%;
+                transform: scale(1.2) rotate(-4deg);
+            }
+            70% {
+                top: 45%;
+                left: 80%;
+                transform: scale(0.9) rotate(8deg);
+            }
+            100% {
+                top: 20%;
+                left: 110%;
+                transform: scale(1) rotate(12deg);
+            }
+        }
+
+        /* Текст по центру */
+        .center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+
+        .center h1 {
+            font-size: 42px;
+            text-shadow: 0 0 20px #00eaff;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 16px 35px;
+            margin-top: 20px;
+            border: 2px solid #00eaff;
+            border-radius: 14px;
+            text-decoration: none;
+            color: #00eaff;
+            box-shadow: 0 0 25px #00eaff inset;
+            font-size: 22px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #00eaff;
+            color: #00222e;
+            transform: scale(1.05);
+            box-shadow: 0 0 30px #00eaff inset;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Красивая неоновая сетка -->
+    <div class="grid"></div>
+
+    <!-- Летающий космический корабль -->
+    <img src="chappi.jpg" class="ship">
+
+    <!-- Центральный текст -->
+    <div class="center">
+        <h1>Робот по имени Чаппи</h1>
+        <a href="https://kinogo.ec/14526-robot-po-imeni-chappi.html" class="btn">Войти</a>
+    </div>
+
+</body>
+</html>

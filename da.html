@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Futuristic Page</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Orbitron', sans-serif;
+            background: radial-gradient(circle at top, #0a1a24, #000);
+            overflow: hidden;
+            color: #00eaff;
+        }
+
+        /* Фоновые линии */
+        body::before {
+            content: "";
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: repeating-linear-gradient(
+                90deg,
+                rgba(0, 234, 255, 0.06) 0px,
+                rgba(0, 234, 255, 0.06) 2px,
+                transparent 2px,
+                transparent 60px
+            );
+            animation: move 12s linear infinite;
+        }
+
+        @keyframes move {
+            from { transform: translateX(0); }
+            to { transform: translateX(-200px); }
+        }
+
+        /* Кнопка */
+        .btn {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 18px 40px;
+            font-size: 26px;
+            border-radius: 14px;
+            color: #00eaff;
+            border: 2px solid #00eaff;
+            box-shadow: 0 0 15px #00eaff, 0 0 40px #00eaff inset;
+            text-decoration: none;
+            transition: 0.35s;
+            backdrop-filter: blur(6px);
+            z-index: 10;
+        }
+
+        .btn:hover {
+            background: #00eaff;
+            color: #081b27;
+            box-shadow: 0 0 25px #00eaff, 0 0 60px #00eaff inset;
+            transform: translateY(-4px) scale(1.05);
+        }
+
+        /* Падающие частицы */
+        .particle {
+            position: fixed;
+            top: -20px;
+            width: 6px;
+            height: 6px;
+            background: #00eaff;
+            box-shadow: 0 0 10px #00eaff;
+            border-radius: 50%;
+            animation: fall 1.8s linear forwards;
+            z-index: 5;
+        }
+
+        @keyframes fall {
+            from { transform: translateY(0); opacity: 1; }
+            to { transform: translateY(120vh); opacity: 0; }
+        }
+
+        /* Футуристическая верхняя вкладка */
+        .panel {
+            position: fixed;
+            top: -120px;
+            width: 100%;
+            height: 100px;
+            background: rgba(0, 10, 18, 0.75);
+            backdrop-filter: blur(6px);
+            border-bottom: 2px solid #00eaff;
+            box-shadow: 0 0 25px #00eaff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: 0.6s ease;
+            z-index: 20;
+        }
+
+        .panel.show {
+            top: 0;
+        }
+
+        .panel a {
+            color: #00eaff;
+            font-size: 24px;
+            text-decoration: none;
+            padding: 10px 20px;
+            border: 2px solid #00eaff;
+            border-radius: 10px;
+            box-shadow: 0 0 15px #00eaff inset;
+            transition: 0.3s;
+        }
+
+        .panel a:hover {
+            background: #00eaff;
+            color: #081b27;
+            box-shadow: 0 0 25px #00eaff inset;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Футуристическая панель -->
+    <div class="panel" id="panel">
+        <a href="futuristec.html">Перейти💫</a>
+    </div>
+
+    <!-- Центральная кнопка -->
+    <a href="#" class="btn" onclick="activateEffects()">🎞️Добро пожаловать🎞️</a>
+
+    <script>
+        function activateEffects() {
+            // Показать верхнюю панель
+            document.getElementById("panel").classList.add("show");
+
+            // Создать 40 частиц
+            for (let i = 0; i < 40; i++) {
+                let p = document.createElement("div");
+                p.classList.add("particle");
+                p.style.left = Math.random() * window.innerWidth + "px";
+                p.style.animationDuration = (1 + Math.random() * 1) + "s";
+                document.body.appendChild(p);
+
+                // Удаление частицы
+                setTimeout(() => p.remove(), 2000);
+            }
+        }
+    </script>
+
+</body>
+</html>
+

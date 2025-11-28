@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Мёртвый сайт — Dead Site</title>
+  <style>
+    :root{
+      --bg:#08070a;
+      --accent:#b02a2a;
+      --muted:#8a8a8a;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background: radial-gradient(ellipse at center,var(--bg) 0%, #050406 60%); color:#e9e9e9}
+
+    /* grain + vignette */
+    body::after{
+      content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0.85));mix-blend-mode:multiply;
+    }
+    .container{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px}
+
+    .card{width:min(1100px,95%);display:grid;grid-template-columns:1fr;gap:20px;align-items:center;justify-items:center;padding:48px;border-radius:20px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow: 0 10px 40px rgba(0,0,0,0.6);backdrop-filter: blur(4px);border:1px solid rgba(255,255,255,0.03)}
+
+    /* skull area */
+    .skull-wrap{display:flex;flex-direction:column;align-items:center;gap:18px}
+    .skull{width:420px;height:420px;display:block}
+    @media (max-width:480px){.skull{width:260px;height:260px}}
+
+    /* glowing eyes animation */
+    .eye-glow{filter:drop-shadow(0 0 20px rgba(176,42,42,0.9));animation:blink 3s infinite}
+    @keyframes blink{0%,10%{opacity:1}12%{opacity:0.04}13%{opacity:1}50%{opacity:1}52%{opacity:0.06}53%{opacity:1}100%{opacity:1}}
+
+    /* headline */
+    h1{font-size:40px;margin:0;letter-spacing:2px;text-transform:uppercase;font-weight:700}
+    p.lead{margin:0;color:var(--muted);max-width:760px;text-align:center}
+
+    /* decorative lower bar */
+    .bar{width:100%;height:10px;border-radius:8px;overflow:hidden;background:linear-gradient(90deg, rgba(176,42,42,0.0), rgba(176,42,42,0.06), rgba(176,42,42,0.0));margin-top:6px}
+
+    /* subtle drifting skull shadow */
+    .skull-wrap{animation:float 6s ease-in-out infinite}
+    @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+
+    /* footer */
+    footer{margin-top:12px;color:rgba(200,200,200,0.12);font-size:13px}
+
+    /* glitch title effect */
+    .glitch{position:relative}
+    .glitch::before,.glitch::after{content:attr(data-text);position:absolute;left:0;top:0;width:100%;overflow:hidden}
+    .glitch::before{transform:translate(2px,-2px);clip-path:polygon(0 0,100% 0,100% 45%,0 45%);opacity:0.6}
+    .glitch::after{transform:translate(-2px,2px);clip-path:polygon(0 55%,100% 55%,100% 100%,0 100%);opacity:0.6}
+
+    /* skull cracks */
+    .crack{opacity:0.9;mix-blend-mode:overlay}
+
+    /* interactive CTA */
+    .cta{margin-top:14px;padding:10px 18px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:#fff;text-decoration:none}
+    .cta:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(0,0,0,0.6)}
+
+      /* souls rising */
+    #souls{position:fixed;inset:0;pointer-events:none;overflow:hidden;}
+    .soul{position:absolute;bottom:-60px;width:28px;height:60px;border-radius:50%;background:rgba(247, 241, 241, 0.15);filter:blur(2px);
+      animation:rise 6s linear forwards;}    
+    @keyframes rise{0%{transform:translateY(0) scale(0.6);opacity:0.2}50%{opacity:0.6}100%{transform:translateY(-120vh) scale(1);opacity:0}}
+</style>
+</head>
+<body>
+  <div class="container">
+    <main class="card">
+      <div class="skull-wrap" role="img" aria-label="Большой череп по центру">
+        <!-- SVG skull: чистый, векторный, без внешних ресурсов -->
+        <svg class="skull" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <radialGradient id="g1" cx="50%" cy="35%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+              <stop offset="60%" stop-color="#d6d6d6" stop-opacity="0.12"/>
+              <stop offset="100%" stop-color="#000" stop-opacity="0.0"/>
+            </radialGradient>
+            <filter id="grain" x="-20%" y="-20%" width="140%" height="140%">
+              <feTurbulence baseFrequency="0.95" numOctaves="1" stitchTiles="stitch" result="t"/>
+              <feColorMatrix type="saturate" values="0"/>
+              <feBlend in="SourceGraphic" />
+            </filter>
+          </defs>
+
+          <!-- shadow / base -->
+          <ellipse cx="300" cy="360" rx="180" ry="40" fill="rgba(0,0,0,0.6)"/>
+
+          <!-- skull main -->
+          <g transform="translate(0,10)">
+            <path d="M160 230c0-88 64-150 140-150s140 62 140 150c0 66-26 110-26 110s-12 52-78 52-78-52-78-52-26-44-26-110z" fill="#e9e9e9"/>
+
+            <!-- cheek shading -->
+            <path d="M250 320c12 36 22 56 50 56s38-20 50-56" fill="#d1d1d1" opacity="0.75"/>
+
+            <!-- eyes -->
+            <g class="eye-glow">
+              <ellipse cx="230" cy="250" rx="44" ry="58" fill="#0b0b0b"/>
+              <ellipse cx="370" cy="250" rx="44" ry="58" fill="#0b0b0b"/>
+
+              <!-- red glows inside eyes -->
+              <ellipse cx="230" cy="255" rx="18" ry="22" fill="#b02a2a" opacity="0.95"/>
+              <ellipse cx="370" cy="255" rx="18" ry="22" fill="#b02a2a" opacity="0.95"/>
+            </g>
+
+            <!-- nose -->
+            <path d="M300 300l-26 36a6 6 0 0 0 5 9h42a6 6 0 0 0 5-9L300 300z" fill="#0b0b0b"/>
+
+            <!-- teeth area -->
+            <rect x="210" y="340" width="180" height="52" rx="12" fill="#f7f7f7"/>
+            <g fill="#0b0b0b">
+              <rect x="225" y="344" width="18" height="44" rx="6"/>
+              <rect x="258" y="344" width="18" height="44" rx="6"/>
+              <rect x="291" y="344" width="18" height="44" rx="6"/>
+              <rect x="324" y="344" width="18" height="44" rx="6"/>
+              <rect x="357" y="344" width="18" height="44" rx="6"/>
+            </g>
+
+            <!-- small cracks for style -->
+            <path class="crack" d="M350 160c-10 8-32 18-52 14" stroke="#bdbdbd" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path class="crack" d="M260 140c8 10 18 30 14 48" stroke="#bdbdbd" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+            <!-- glossy top -->
+            <path d="M200 160c40-36 160-34 200 0" fill="url(#g1)" opacity="0.18"/>
+          </g>
+        </svg>
+
+        <h1 class="glitch" data-text="Mёртвый Сайт">Мёртвый Сайт</h1>
+        <p class="lead">Тёмная</p>
+
+        <div class="bar" aria-hidden="true"></div>
+
+        <a class="cta" href="#" onclick="return false">Войти в мир мёртвых</a>
+        <footer>© 2025 Dead Site — сделано специально для тебя</footer>
+      </div>
+    </main>
+  </div>
+  <div id="souls"></div>
+  <script>
+    const btn=document.querySelector('.cta');
+    const souls=document.getElementById('souls');
+    btn.onclick=()=>{
+      for(let i=0;i<12;i++){
+        const s=document.createElement('div');
+        s.className='soul';
+        const x=Math.random()*100;
+        const delay=Math.random()*2;
+        s.style.left=x+'%';
+        s.style.animationDelay=delay+'s';
+        souls.appendChild(s);
+        setTimeout(()=>s.remove(),6000);
+      }
+      return false;
+    }
+  </script>
+</body>
+</html>

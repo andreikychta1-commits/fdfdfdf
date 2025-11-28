@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<title>Jumpscare TV</title>
+<style>
+  body{margin:0;background:#000;display:flex;justify-content:center;align-items:center;height:100vh;font-family:Arial}
+  .tv{width:800px;max-width:95%;aspect-ratio:16/9;background:#111;border:12px solid #222;border-radius:18px;position:relative;overflow:hidden;box-shadow:0 0 40px #000}
+  .screen{position:absolute;inset:0;background:#000;display:flex;justify-content:center;align-items:center;color:#fff;font-size:24px}
+  .btn{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);background:#fff;color:#000;padding:10px 20px;border-radius:8px;font-size:20px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div class="tv">
+  <div class="screen" id="screen"></div>
+  <button class="btn" id="play">PLAY</button>
+</div>
+
+<script>
+  const screen = document.getElementById('screen');
+  const playBtn = document.getElementById('play');
+
+  const jumpscareURL = "https://www.youtube.com/embed/6rE5_MaHQTw?autoplay=1"; // Можешь заменить свой
+  let triggered = false;
+
+  playBtn.onclick = ()=>{
+    if(triggered) return;
+    triggered = true;
+
+    const iframe = document.createElement('iframe');
+    iframe.src = jumpscareURL;
+    iframe.allow = "autoplay";
+    iframe.style.position = "absolute";
+    iframe.style.inset = "0";
+    iframe.style.width = "100%";
+    iframe.style.height = "100%";
+    iframe.style.border = "0";
+
+    screen.innerHTML = "";
+    screen.appendChild(iframe);
+  };
+</script>
+
+</body>
+</html>

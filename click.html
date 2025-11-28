@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Футуристические смайлики</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            position: relative;
+            background: #000;
+            color: white;
+        }
+
+        /* 🔮 Футуристический фон */
+        .bg {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 20% 20%, #4d00ff 0%, transparent 40%),
+                        radial-gradient(circle at 80% 80%, #00eaff 0%, transparent 40%),
+                        radial-gradient(circle at 60% 20%, #ff00f7 0%, transparent 40%),
+                        radial-gradient(circle at 20% 70%, #00ff9d 0%, transparent 40%);
+            filter: blur(80px);
+            animation: move 12s infinite alternate ease-in-out;
+            z-index: 0;
+        }
+
+        @keyframes move {
+            0% { transform: translate(-10%, -10%); }
+            50% { transform: translate(10%, 10%) scale(1.1); }
+            100% { transform: translate(-5%, 15%) scale(1.05); }
+        }
+
+        /* ⭐ Центральный текст */
+        .center-text {
+            z-index: 10;
+            font-size: 48px;
+            font-weight: bold;
+            text-align: center;
+            text-shadow: 0 0 20px rgba(255,255,255,0.7);
+            pointer-events: none;
+            margin-bottom: 20px;
+        }
+
+        /* 🚀 Кнопка по центру */
+        button {
+            padding: 15px 35px;
+            font-size: 22px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            background: rgba(255,255,255,0.9);
+            color: #222;
+            font-weight: bold;
+            z-index: 10;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+            background: white;
+        }
+
+        /* 😀 Главный смайлик */
+        .emoji {
+            position: absolute;
+            font-size: 55px;
+            user-select: none;
+            pointer-events: none;
+            z-index: 10;
+            animation: fade 3s ease-out forwards;
+        }
+
+        /* 💥 Смайлики взрыва */
+        .boom {
+            position: absolute;
+            font-size: 28px;
+            opacity: 0;
+            animation: explode 0.8s ease-out forwards;
+            user-select: none;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        @keyframes fade {
+            0%   { opacity: 0; transform: scale(0.3); }
+            30%  { opacity: 1; transform: scale(1.1); }
+            100% { opacity: 0; transform: scale(1); }
+        }
+
+        @keyframes explode {
+            0%   { opacity: 1; transform: translate(0, 0) scale(1); }
+            100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.3); }
+        }
+
+        /* ✨ Частицы */
+        .particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.7;
+            animation: floatUp 6s linear infinite;
+        }
+
+        @keyframes floatUp {
+            from { transform: translateY(0); opacity: 0.8; }
+            to   { transform: translateY(-120vh); opacity: 0; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="bg"></div>
+
+    <div class="center-text">прикольно да?</div>
+
+    <!-- Кнопка теперь ровно по центру -->
+    <button onclick="spawnEmoji()">нажми </button>
+
+    <script>
+        const emojis = ["роро","аапро","прол","епио","швпи","пргл","вамл","продз","евамс","гщзол","ртис","н8о","4вар","я усталлл","67грпа","реом","глпн","прон7","оррп","йывч","нгшлт","сляч","ыачсм","ртьм","а если", "я скажу", "что вы все","тоже так","сможете"];
+
+        function spawnEmoji() {
+            const x = Math.random() * window.innerWidth;
+            const y = Math.random() * window.innerHeight;
+
+            // Главный смайлик
+            const emoji = document.createElement("div");
+            emoji.classList.add("emoji");
+            emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            emoji.style.left = x + "px";
+            emoji.style.top = y + "px";
+            document.body.appendChild(emoji);
+            setTimeout(() => emoji.remove(), 3000);
+
+            // Взрыв из 8 смайлов
+            for (let i = 0; i < 8; i++) {
+                const boom = document.createElement("div");
+                boom.classList.add("boom");
+
+                boom.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+
+                const angle = (Math.PI * 2 * i) / 8;
+                const distance = 80 + Math.random() * 40;
+
+                const dx = Math.cos(angle) * distance;
+                const dy = Math.sin(angle) * distance;
+
+                boom.style.left = x + "px";
+                boom.style.top = y + "px";
+
+                boom.style.setProperty("--dx", dx + "px");
+                boom.style.setProperty("--dy", dy + "px");
+
+                document.body.appendChild(boom);
+                setTimeout(() => boom.remove(), 900);
+            }
+        }
+
+        // Частицы
+        setInterval(() => {
+            const p = document.createElement("div");
+            p.classList.add("particle");
+            p.style.left = Math.random() * 100 + "vw";
+            p.style.top = "110vh";
+            p.style.animationDuration = (4 + Math.random() * 4) + "s";
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 8000);
+        }, 300);
+    </script>
+
+</body>
+</html>
+
+
